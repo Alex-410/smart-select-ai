@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Smart Select AI 设置</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+      width: 360px;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      font-size: 14px;
+      color: #1f2937;
+      background: #f9fafb;
+      padding: 16px;
+    }
+    h1 {
+      font-size: 18px;
+      font-weight: 600;
+      margin-bottom: 6px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .subtitle {
+      font-size: 12px;
+      color: #6b7280;
+      margin-bottom: 16px;
+    }
+    .field {
+      margin-bottom: 12px;
+    }
+    label {
+      display: block;
+      font-size: 13px;
+      font-weight: 500;
+      margin-bottom: 4px;
+      color: #374151;
+    }
+    input, textarea, select {
+      width: 100%;
+      padding: 8px 10px;
+      border: 1px solid #d1d5db;
+      border-radius: 6px;
+      font-size: 13px;
+      outline: none;
+      transition: border-color 0.2s;
+      font-family: inherit;
+    }
+    input:focus, textarea:focus, select:focus {
+      border-color: #6366f1;
+      box-shadow: 0 0 0 2px rgba(99,102,241,0.15);
+    }
+    textarea {
+      resize: vertical;
+      min-height: 60px;
+    }
+    .actions {
+      display: flex;
+      gap: 8px;
+      margin-top: 16px;
+    }
+    button {
+      flex: 1;
+      padding: 8px 16px;
+      border: none;
+      border-radius: 6px;
+      font-size: 13px;
+      font-weight: 500;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+    .btn-primary {
+      background: #6366f1;
+      color: #fff;
+    }
+    .btn-primary:hover { background: #4f46e5; }
+    .btn-primary:disabled { opacity: 0.5; cursor: not-allowed; }
+    .btn-secondary {
+      background: #e5e7eb;
+      color: #374151;
+    }
+    .btn-secondary:hover { background: #d1d5db; }
+    .status {
+      margin-top: 12px;
+      padding: 8px 12px;
+      border-radius: 6px;
+      font-size: 13px;
+      display: none;
+    }
+    .status.success { display: block; background: #dcfce7; color: #166534; }
+    .status.error { display: block; background: #fef2f2; color: #991b1b; }
+    .status.loading { display: block; background: #eff6ff; color: #1e40af; }
+    .hint {
+      font-size: 11px;
+      color: #9ca3af;
+      margin-top: 2px;
+    }
+  </style>
+</head>
+<body>
+  <h1>Smart Select AI</h1>
+  <div class="subtitle">配置 AI 接口，保存后即可在网页中使用</div>
+
+  <div class="field">
+    <label for="apiEndpoint">API 地址</label>
+    <input type="url" id="apiEndpoint" placeholder="https://api.deepseek.com" />
+    <div class="hint">支持 OpenAI 兼容接口</div>
+  </div>
+
+  <div class="field">
+    <label for="apiKey">API Key</label>
+    <input type="password" id="apiKey" placeholder="sk-..." />
+    <div class="hint">你的 API 密钥，仅存储在本地</div>
+  </div>
+
+  <div class="field">
+    <label for="model">模型</label>
+    <input type="text" id="model" placeholder="deepseek-chat" />
+    <div class="hint">如 deepseek-chat, gpt-4o, claude-sonnet-4-20250514 等</div>
+  </div>
+
+  <div class="field">
+    <label for="maxTokens">最大输出 Token</label>
+    <input type="number" id="maxTokens" placeholder="256" min="1" max="32768" />
+    <div class="hint">控制回复长度，默认 256</div>
+  </div>
+
+  <div class="field">
+    <label for="systemPrompt">系统提示词 (System Prompt)</label>
+    <textarea id="systemPrompt" placeholder="一句话精准回答。"></textarea>
+  </div>
+
+  <div class="field">
+    <label>
+      <input type="checkbox" id="thinkingMode" style="width:auto;margin-right:6px;vertical-align:middle" />
+      思考模式
+    </label>
+    <div class="hint">开启后不限制回复时间，适合 DeepSeek-R1 / 豆包等推理模型</div>
+  </div>
+
+  <div class="field">
+    <label for="truncateTimeout">非思考截断时间（秒）</label>
+    <input type="number" id="truncateTimeout" placeholder="5" min="1" max="300" />
+    <div class="hint">非思考模式下等待多久截断回复，默认 5 秒</div>
+  </div>
+
+  <div class="actions">
+    <button class="btn-primary" id="saveBtn">保存</button>
+    <button class="btn-secondary" id="testBtn">测试连接</button>
+  </div>
+
+  <div class="status" id="status"></div>
+
+  <script src="popup.js"></script>
+</body>
+</html>

@@ -1,0 +1,22 @@
+{
+  "manifest_version": 3,
+  "name": "Smart Select AI",
+  "version": "1.0",
+  "description": "选中文本 → AI 回复，一切在当前页面完成",
+  "permissions": ["storage"],
+  "host_permissions": ["<all_urls>"],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "content_scripts": [
+    {
+      "matches": ["<all_urls>"],
+      "js": ["content.js"],
+      "run_at": "document_end"
+    }
+  ],
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "Smart Select AI"
+  }
+}

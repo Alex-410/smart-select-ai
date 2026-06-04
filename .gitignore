@@ -1,0 +1,29 @@
+# Claude Code
+CLAUDE.md
+.claude/
+
+# Environment & secrets
+.env
+.env.*
+*.key
+*.pem
+credentials.json
+
+# OS
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# Node
+node_modules/
+
+# Build
+dist/
+build/
+*.zip
